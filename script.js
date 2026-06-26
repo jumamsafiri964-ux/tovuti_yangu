@@ -16,12 +16,22 @@ let announcements = [
 ];
 
 let teamMembers = [
-    { name: 'Amina Mohamed', position: 'President' },
-    { name: 'Hassan Ibrahim', position: 'Vice President' },
-    { name: 'Fatima Ali', position: 'Treasurer' },
-    { name: 'Juma James', position: 'Communications Officer' },
-    { name: 'Grace Mwamba', position: 'Events Coordinator' },
-    { name: 'David Kipchoge', position: 'Member at Large' }
+    { name: 'MARIO MACHA', position: 'President', image: 'images/mario_macha.jpg' },
+    { name: 'NESTA MSOLA', position: 'Vice President', image: 'images/nesta_msola.jpg' },
+    { name: 'TUMAINI HOSEA', position: 'Prime Minister', image: 'images/tumaini_hosea.jpg' },
+    { name: 'STEVEN LADISLAUS', position: 'Chief Secretary', image: 'images/steven_ladislaus.jpg' },
+    { name: 'BRIGHTON JOHN', position: 'Minister of President\'s Office', image: 'images/brighton_john.jpg' },
+    { name: 'HERIETH ONESMO', position: 'D/Minister of President\'s Office', image: 'images/herieth_onesmo.jpg' },
+    { name: 'ANUWARY MWITIKE', position: 'Minister of Constitution, Justice and Legal Affairs', image: 'images/anuwary_mwitike.jpg' },
+    { name: 'ASHA ABDALLAH', position: 'Secretary Minister of Constitution, Justice and Legal Affairs', image: 'images/asha_abdallah.jpg' },
+    { name: 'FADHILI JEFTA', position: 'Minister of Finance and Planning', image: 'images/fadhili_jefta.jpg' },
+    { name: 'CAROLINE VICTOR', position: 'Secretary Minister of Finance and Planning', image: 'images/caroline_victor.jpg' },
+    { name: 'KHADIJA TAFAWA', position: 'Minister of Health and Social Welfare', image: 'images/khadija_tafawa.jpg' },
+    { name: 'BRIGHT MTUI', position: 'D/Minister of Health and Social Welfare', image: 'images/bright_mtui.jpg' },
+    { name: 'VICTORIA KASAPILA', position: 'Minister of Foreign Affairs', image: 'images/victoria_kasapila.jpg' },
+    { name: 'ZAINAB ALI', position: 'Secretary Minister of Foreign Affairs', image: 'images/zainab_ali.jpg' },
+    { name: 'AHMAD KIRUSHA', position: 'Minister of Sports and Entertainments', image: 'images/ahmad_kirusha.jpg' },
+    { name: 'SELEMANI MAULIDI', position: 'Secretary Minister of Sports and Entertainments', image: 'images/selemani_maulidi.jpg' }
 ];
 
 // Render functions
@@ -67,10 +77,13 @@ function renderTeam() {
     const teamGrid = document.getElementById('teamGrid');
     teamGrid.innerHTML = '';
     teamMembers.forEach(member => {
+        const avatarContent = member.image
+            ? `<img src="${member.image}" alt="${member.name}">`
+            : member.name.charAt(0);
         const memberCard = document.createElement('div');
         memberCard.className = 'team-member';
         memberCard.innerHTML = `
-            <div class="member-avatar">${member.name.charAt(0)}</div>
+            <div class="member-avatar">${avatarContent}</div>
             <h4>${member.name}</h4>
             <p>${member.position}</p>
         `;
@@ -214,4 +227,3 @@ window.onclick = function(event) {
 // Initialize
 renderEvents();
 renderAnnouncements();
-renderTeam();
