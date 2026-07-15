@@ -301,7 +301,7 @@ section h2 {
 .team-member h4 {
     color: var(--primary-color);
     margin-bottom: 0.5rem;
-}
+  }
 
 .role-title {
     color: var(--secondary-color);
